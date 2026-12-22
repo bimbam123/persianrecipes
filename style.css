@@ -1,0 +1,287 @@
+/* Iranian/Persian Recipes – gemeinsame Gestaltung aller Seiten */
+
+@font-face {
+  font-family: "Literata";
+  src: url("fonts/literata-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Literata";
+  src: url("fonts/literata-italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: #fcf5e9;
+  --ink: #2d2520;
+  --soft: #6f6055;
+  --line: #e6d8c6;
+  --accent: #ab4512; /* Rostrot der Originalseiten */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1d1916;
+    --ink: #ebe2d6;
+    --soft: #b3a494;
+    --line: #40362e;
+    --accent: #e9935f;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--paper);
+}
+
+body {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.375rem 4rem;
+  color: var(--ink);
+  font-family: "Literata", Georgia, serif;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  word-spacing: 0.07em;
+  overflow-wrap: break-word;
+}
+
+h1, h2 {
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 2.25rem;
+  font-size: clamp(2.1rem, 1.6rem + 2.6vw, 3rem);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin: 0 0 1.1rem;
+  color: var(--accent);
+  font-size: 1.5rem;
+}
+
+p { margin: 0 0 1.2em; }
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover { text-decoration-thickness: 2px; }
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+section, footer {
+  margin-top: 3rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--line);
+}
+
+footer {
+  color: var(--soft);
+  font-size: 1.0625rem;
+  font-style: italic;
+}
+
+address { font-style: inherit; }
+
+/* Rezept */
+
+nav.back {
+  margin: 0 0 1.25rem;
+  font-size: 1rem;
+}
+
+nav.back a {
+  display: inline-block;
+  padding: 0.35rem 0;
+}
+
+nav.back a + a::before {
+  content: "\203A";
+  display: inline-block;
+  padding: 0 0.6rem 0 0.35rem;
+  color: var(--soft);
+}
+
+.ingredients { margin-top: 0; }
+
+.ingredients ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ingredients li { padding: 0.45rem 0; }
+
+.ingredients li + li { border-top: 1px solid var(--line); }
+
+/* Startseite */
+
+.miniature {
+  float: right;
+  width: 171px;
+  max-width: 42%;
+  height: auto;
+  margin: 0.4rem 0 1.25rem 1.5rem;
+}
+
+blockquote {
+  margin: 0 0 1.2em;
+  color: var(--soft);
+}
+
+.intro::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+nav.sections { margin: -1rem 0 2.25rem; }
+
+nav.sections ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, max-content));
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.0625rem;
+}
+
+nav.sections li { white-space: nowrap; }
+
+nav.sections a {
+  display: inline-block;
+  padding: 0.5rem 0;
+}
+
+nav.sections img {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.5rem;
+  vertical-align: 0.12em;
+}
+
+section > ul { padding-left: 1.2em; }
+
+section > ol {
+  margin: 0;
+  padding-left: 1.9em;
+}
+
+section > ol > li {
+  padding: 0.35rem 0 0.35rem 0.3rem;
+  line-height: 1.4;
+  break-inside: avoid;
+}
+
+section > ol span {
+  display: block;
+  color: var(--soft);
+  font-size: 0.875em;
+}
+
+section > ol > li::marker {
+  color: var(--soft);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+}
+
+section > ol b { font-weight: 600; }
+
+/* Breite Bildschirme */
+
+@media screen and (min-width: 64rem) {
+  body { max-width: 64rem; padding: 3.5rem 2rem 5rem; }
+
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 40rem) auto;
+    justify-content: space-between;
+  }
+
+  .intro > * { grid-column: 1; }
+  .intro::after { content: none; }
+
+  .intro > .miniature {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    max-width: none;
+    margin: 0.4rem 0 0;
+  }
+
+  nav.sections ul { display: flex; flex-wrap: wrap; gap: 0 1.9rem; }
+
+  main > section > p { max-width: 40rem; }
+  main > section > ol { columns: 2; column-gap: 3.5rem; }
+
+  .recipe {
+    display: grid;
+    grid-template-columns: 20rem minmax(0, 1fr);
+    column-gap: 4rem;
+    align-items: start;
+  }
+
+  .recipe > section { margin-top: 0; }
+  .ingredients ul { font-size: 1.0625rem; line-height: 1.35; }
+  .ingredients li { padding: 0.32rem 0; }
+}
+
+/* Zutaten bleiben beim Lesen der Zubereitung stehen */
+@media screen and (min-width: 64rem) and (min-height: 46rem) {
+  .ingredients { position: sticky; top: 0; }
+}
+
+/* Druck */
+
+@page { margin: 2cm; }
+
+@media print {
+  :root {
+    color-scheme: light;
+    --paper: #fff;
+    --ink: #000;
+    --soft: #333;
+    --line: #bbb;
+    --accent: #000;
+  }
+
+  body {
+    max-width: none;
+    padding: 0;
+    font-size: 11.5pt;
+    line-height: 1.45;
+  }
+
+  h1 { margin-bottom: 1.25rem; font-size: 22pt; }
+  h2 { margin-bottom: 0.5rem; font-size: 14pt; break-after: avoid; }
+  section, footer { margin-top: 1.25rem; padding-top: 1rem; }
+  footer { font-size: 10pt; }
+  a { text-decoration: none; }
+  p, li { orphans: 3; widows: 3; }
+  li { break-inside: avoid; }
+  .ingredients ul { columns: 2; column-gap: 2rem; }
+  .ingredients li { padding: 0.15rem 0; }
+  .ingredients li + li { border-top: 0; }
+  section > ol > li { padding-top: 0.1rem; padding-bottom: 0.1rem; }
+  section > ol span { display: inline; font-size: 1em; }
+  nav { display: none; }
+}
